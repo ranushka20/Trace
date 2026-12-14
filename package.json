@@ -1,0 +1,19 @@
+{
+  "name": "trace-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Trace — Full-stack API Debugging and Intelligence Workspace",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:ml": ".\\ml\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --app-dir ml --host 127.0.0.1 --port 8001",
+    "db:start": "npx --prefix backend prisma dev start trace",
+    "db:stop": "npx --prefix backend prisma dev stop trace",
+    "db:migrate": "npm --prefix backend run db:migrate",
+    "db:seed": "npm --prefix backend run db:seed",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck",
+    "test:backend": "npm --prefix backend test",
+    "test:ml": ".\\ml\\.venv\\Scripts\\python.exe -m pytest -c ml\\pytest.ini ml\\tests -v"
+  }
+}

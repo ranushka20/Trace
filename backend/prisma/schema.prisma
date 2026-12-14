@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Collection {
+  id          String       @id @default(cuid())
+  name        String
+  description String       @default("")
+  baseUrl     String       @default("")
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  requests    ApiRequest[]
+}
+
+model ApiRequest {
+  id                  String            @id @default(cuid())
+  name                String
+  method              String            @default("GET")
+  url                 String            @default("")
+  collectionId        String?
+  collection          Collection?       @relation(fields: [collectionId], references: [id], onDelete: SetNull)
+  params              Json              @default("[]")
+  headers             Json              @default("[]")
+  bodyMode            String            @default("none")
+  bodyText            String            @default("")
+  auth                Json              @default("{\"type\":\"none\",\"token\":\"\",\"keyName\":\"X-API-Key\",\"keyValue\":\"\",\"keyIn\":\"header\",\"username\":\"\",\"password\":\"\"}")
+  timeoutMs           Int               @default(15000)
+  followRedirects     Boolean           @default(true)
+  trackSchemaBaseline Boolean           @default(true)
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  executions          ExecutionRecord[]
+  schemaSnapshots     SchemaSnapshot[]
+  schemaDiffs         SchemaDiff[]
+}
+
+model ExecutionRecord {
+  id                  String      @id @default(cuid())
+  requestId           String?
+  request             ApiRequest? @relation(fields: [requestId], references: [id], onDelete: SetNull)
+  requestName         String
+  method              String
+  url                 String
+  statusCode          Int?
+  statusText          String?
+  success             Boolean
+  errorMessage        String?
+  durationMs          Int
+  ttfbMs              Int?
+  sizeBytes           Int         @default(0)
+  responseHeaders     Json        @default("{}")
+  responseBody        String?
+  responseContentType String?
+  anomalyLabel        String      @default("insufficient_data")
+  anomalyScore        Float?
+  executedAt          DateTime    @default(now())
+
+  @@index([requestId, executedAt])
+  @@index([executedAt])
+}
+
+model SchemaSnapshot {
+  id          String     @id @default(cuid())
+  requestId   String
+  request     ApiRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  executionId String?
+  isBaseline  Boolean    @default(false)
+  schemaTree  Json
+  fieldCount  Int        @default(0)
+  capturedAt  DateTime   @default(now())
+
+  @@index([requestId, isBaseline])
+  @@index([requestId, capturedAt])
+}
+
+model SchemaDiff {
+  id                  String     @id @default(cuid())
+  requestId           String
+  request             ApiRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  executionId         String?
+  baselineSnapshotId  String
+  candidateSnapshotId String
+  addedCount          Int
+  removedCount        Int
+  changedCount        Int
+  breakingCount       Int
+  changes             Json
+  detectedAt          DateTime   @default(now())
+
+  @@index([requestId, detectedAt])
+  @@index([detectedAt])
+}
+

@@ -1,0 +1,60 @@
+:root {
+  color-scheme: dark;
+
+  /* Surface hierarchy — quiet, near-zero-chroma charcoal */
+  --bg-canvas: #111214;
+  --bg-surface: #16171a;
+  --bg-elevated: #1b1d21;
+  --bg-inset: #131417;
+  --bg-hover: rgba(255, 255, 255, 0.04);
+  --bg-active: rgba(255, 255, 255, 0.075);
+  --bg-selection: rgba(255, 255, 255, 0.12);
+
+  /* Hairline borders */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-focus: rgba(255, 255, 255, 0.34);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-primary: #eceef2;
+  --text-secondary: #9ca1ad;
+  --text-muted: #666c79;
+  --text-faint: #464b56;
+
+  /* Primary action — restrained monochrome high-contrast */
+  --action-bg: #e9ecf1;
+  --action-bg-hover: #ffffff;
+  --action-fg: #111214;
+
+  /* Restrained semantic tones */
+  --tone-success: #56c288;
+  --tone-success-soft: rgba(86, 194, 136, 0.11);
+  --tone-info: #78a9ff;
+  --tone-info-soft: rgba(120, 169, 255, 0.11);
+  --tone-warn: #e0af52;
+  --tone-warn-soft: rgba(224, 175, 82, 0.11);
+  --tone-danger: #e26d6d;
+  --tone-danger-soft: rgba(226, 109, 109, 0.11);
+  --tone-violet: #b197fc;
+  --tone-violet-soft: rgba(177, 151, 252, 0.11);
+
+  /* Spacing & Sizing */
+  --rail-width: 46px;
+  --sidebar-width: 244px;
+  --topbar-height: 38px;
+  --statusbar-height: 26px;
+
+  /* Radii — crisp, subtle */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+
+  /* Transitions */
+  --ease-quiet: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
